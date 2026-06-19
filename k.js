@@ -15,7 +15,10 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname)));
 
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  host: 'smtp.gmail.com',
+  port: 465,
+  secure: true,
+  family: 4,
   auth: {
     user: process.env.EMAIL_USER || OWNER_EMAIL,
     pass: process.env.EMAIL_PASS,
